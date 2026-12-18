@@ -1,15 +1,43 @@
-# NEXORA AI
+##NEXORA AI
 
-**Multi-Agent Intelligence. Persistent Context. Connected AI.**
+Multi-Agent Intelligence. Persistent Context. Connected AI.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-crimson.svg)](./LICENSE)
-[![React 19](https://img.shields.io/badge/Frontend-React_19_+_TypeScript-18181b.svg)](./package.json)
-[![Express 4](https://img.shields.io/badge/Backend-Node.js_22_+_Express_4-18181b.svg)](./server.ts)
-[![Gemini 4 Hydrogen](https://img.shields.io/badge/AI-Gemini_4_Hydrogen_(Server--Side)-red.svg)](./server/services/geminiService.ts)
+«Created using Google AI Studio Build Mode with the assistance of Gemini 4 Hydrogen.
 
-**Repository**: [`https://github.com/AnurajAnpat/NEXORA-AI`](https://github.com/AnurajAnpat/NEXORA-AI)
+NEXORA AI is an AI-assisted software development project built through Google AI Studio, with Gemini 4 Hydrogen helping transform the project vision into its application architecture, frontend, backend, multi-agent workflows, integrations, and documentation.
+
+Project Creator: Anuraj Anpat
+Development Platform: Google AI Studio
+AI Development Assistant: Gemini 4 Hydrogen
+Development Approach: Human-directed, AI-assisted development.»
+
+""License: MIT" (https://img.shields.io/badge/License-MIT-crimson.svg)" (./LICENSE)
+""React 19" (https://img.shields.io/badge/Frontend-React_19_+_TypeScript-18181b.svg)" (./package.json)
+""Express 4" (https://img.shields.io/badge/Backend-Node.js_22_+_Express_4-18181b.svg)" (./server.ts)
+""Gemini 4 Hydrogen" (https://img.shields.io/badge/AI-Gemini_4_Hydrogen-red.svg)" (./server/services/geminiService.ts)
+
+Repository: https://github.com/AnurajAnpat/NEXORA-AI
 
 ---
+
+About the Development
+
+NEXORA AI was created in Google AI Studio Build Mode with the help of Gemini 4 Hydrogen.
+
+Gemini 4 Hydrogen assisted throughout the development process, including:
+
+- Planning and designing the application architecture.
+- Generating and implementing frontend and backend code.
+- Building multi-agent orchestration workflows.
+- Developing research, analysis, and evaluation capabilities.
+- Integrating Firebase, Firestore, and experimental IRYS functionality.
+- Debugging, testing, refining, and documenting the application.
+
+The project vision, requirements, feature direction, development decisions, and review were guided by the project creator, Anuraj Anpat.
+
+This project openly acknowledges its AI-assisted development process and does not claim that every line of code was manually written.
+
+Google AI Studio, Gemini, and Google are trademarks of Google LLC. NEXORA AI is an independent project and is not officially affiliated with or endorsed by Google.
 
 ## Table of Contents
 
@@ -50,12 +78,7 @@
 
 ## 2. Project Overview
 
-**NEXORA AI** is an independent AI-powered multi-agent intelligence platform designed for structured research, deep analysis, critical evaluation, persistent context retrieval, and audited workflow orchestration.
-
-Rather than relying on single-turn chat prompts that lose reasoning provenance and mix facts with speculation, NEXORA AI coordinates four specialized server-side agents (`Orchestrator`, `Research`, `Analysis`, and `Evaluation`) over a shared versioned **Blackboard** powered by **Google Gemini (`gemini-4-hydrogen`)**, backed by per-user **Firebase Firestore** persistence, real-time **Server-Sent Events (SSE)** with polling fallback, and an isolated **`@irys/upload`** datachain module.
-
-> **Codebase Naming Note**: Existing source modules and UI labels retain earlier engineering identifiers (`MYRA NEXUS × IRYS`, `nexus_tasks`) so working Phase 1–8 application logic, Firestore security rules, and tests remain preserved without breaking changes.
-
+**NEXORA AI** is an independent AI-powered multi-agent intelligence platform developed in Google AI Studio Build mode with assistance from Gemini 4 Hydrogen. The project follows a human-directed, AI-assisted engineering approach, combining structured product development and multi-agent architecture with AI-assisted implementation, testing, and refinement.
 ---
 
 ## 3. Problem Statement
@@ -357,13 +380,36 @@ Contributions are welcome! Please review [`CONTRIBUTING.md`](./CONTRIBUTING.md) 
 
 ---
 
-## 22. AI Development Acknowledgement
+## 22. AI-Assisted Development & Project Acknowledgement
 
-> NEXORA AI was developed with assistance from Google AI Studio, powered by Gemini 4 Hydrogen.
-> Gemini 4 Hydrogen supported development activities including architecture planning, implementation, debugging, testing, and documentation.
-> The project concept, product vision, requirements, development direction, integration decisions, and review process were human-directed.
-> This project demonstrates human-directed AI-assisted engineering. It is an independent project and is not officially affiliated with or endorsed by Google.
+Built with Google AI Studio and Gemini 4 Hydrogen
 
+NEXORA AI was developed using Google AI Studio Build mode, with Gemini 4 Hydrogen serving as the primary AI development assistant throughout the development process.
+
+The development process involved human-directed planning and AI-assisted engineering, with Gemini 4 Hydrogen supporting:
+
+- System architecture planning and technical design.
+- Frontend and backend implementation.
+- Multi-agent orchestration and workflow development.
+- Research, analysis, and evaluation pipeline implementation.
+- Firebase and Firestore integration.
+- IRYS integration architecture and implementation.
+- Debugging, testing, security improvements, and documentation.
+- Iterative development and refinement across eight implementation phases.
+
+Project Creator & Development Direction
+
+The project concept, product vision, requirements, feature planning, development direction, integration decisions, and final review were guided by the project creator, Anuraj Anpat.
+
+Google AI Studio and Gemini 4 Hydrogen were used as development tools to help transform the project vision into a working software implementation.
+
+Development Philosophy
+
+NEXORA AI demonstrates a human-directed, AI-assisted engineering approach: combining human product thinking, architectural decisions, and iterative evaluation with the capabilities of modern AI development tools.
+
+Transparency Statement: AI assistance is explicitly acknowledged. This project does not claim that every line of code was manually written by the project creator.
+
+Google AI Studio, Gemini, and Google are trademarks of Google LLC. NEXORA AI is an independent project and is not officially affiliated with, sponsored by, or endorsed by Google.
 See [`docs/AI-ACKNOWLEDGEMENT.md`](./docs/AI-ACKNOWLEDGEMENT.md) for full attribution details.
 
 ---
