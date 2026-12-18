@@ -1,0 +1,14 @@
+node_modules/
+build/
+dist/
+coverage/
+release/
+desktop/tauri/target/
+.DS_Store
+*.log
+.env*
+!.env.example
+firebase-applet-config.json
+walkthrough.md
+security_spec.md
+bun.lock

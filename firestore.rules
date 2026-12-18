@@ -1,0 +1,537 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable hardened helpers
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isOwnerPath(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function hasUserWorkspace(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId));
+    }
+
+    // Entity validation blueprints
+    function isValidUserWorkspace(data) {
+      return data.keys().hasAll(['ownerId', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'createdAt', 'updatedAt'])
+        && data.ownerId is string
+        && data.ownerId == request.auth.uid
+        && data.ownerId.size() <= 128
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMemoryRecord(data) {
+      return data.keys().hasAll([
+          'id',
+          'ownerId',
+          'title',
+          'content',
+          'category',
+          'tags',
+          'sourceType',
+          'persistenceMode',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'ownerId',
+          'taskId',
+          'title',
+          'content',
+          'category',
+          'tags',
+          'sourceType',
+          'provenance',
+          'persistenceMode',
+          'irysTxId',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.id)
+        && data.ownerId is string
+        && data.ownerId == request.auth.uid
+        && data.ownerId.size() <= 128
+        && data.title is string
+        && data.title.size() >= 3
+        && data.title.size() <= 140
+        && data.content is string
+        && data.content.size() >= 8
+        && data.content.size() <= 4000
+        && data.category in ['task_context', 'research_finding', 'analysis_insight', 'evaluation_note']
+        && data.tags is list
+        && data.tags.size() <= 8
+        && (data.tags.size() == 0 || (data.tags[0] is string && data.tags[0].size() <= 40))
+        && data.sourceType in ['user_entry', 'gemini_output', 'demonstration_seed']
+        && (!('provenance' in data) || (data.provenance is string && data.provenance.size() <= 200))
+        && data.persistenceMode == 'firestore_persistent'
+        && (!('taskId' in data) || (data.taskId is string && data.taskId.size() <= 128))
+        && (!('irysTxId' in data) || (data.irysTxId is string && data.irysTxId.size() <= 128))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidNexusTask(data) {
+      return data.keys().hasAll([
+          'id',
+          'ownerId',
+          'title',
+          'prompt',
+          'status',
+          'assignedAgentIds',
+          'attachedMemoryIds',
+          'stages',
+          'providerAttribution',
+          'modelUsed',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'ownerId',
+          'title',
+          'prompt',
+          'status',
+          'assignedAgentIds',
+          'attachedMemoryIds',
+          'usedMemories',
+          'stages',
+          'blackboard',
+          'handoffs',
+          'executionTrace',
+          'retryCount',
+          'maxRetries',
+          'executionDurationMs',
+          'cancelledAt',
+          'retriedFromTaskId',
+          'providerAttribution',
+          'modelUsed',
+          'researchOutput',
+          'analysisOutput',
+          'evaluationOutput',
+          'finalSynthesis',
+          'irysReceipt',
+          'errorMessage',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.id)
+        && data.ownerId is string
+        && data.ownerId == request.auth.uid
+        && data.ownerId.size() <= 128
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 140
+        && data.prompt is string
+        && data.prompt.size() >= 10
+        && data.prompt.size() <= 4000
+        && data.status in ['queued', 'running', 'completed', 'failed', 'cancelled']
+        && data.assignedAgentIds is list
+        && data.assignedAgentIds.size() >= 1
+        && data.assignedAgentIds.size() <= 10
+        && data.assignedAgentIds[0] is string
+        && data.attachedMemoryIds is list
+        && data.attachedMemoryIds.size() <= 10
+        && (data.attachedMemoryIds.size() == 0 || data.attachedMemoryIds[0] is string)
+        && (!('usedMemories' in data) || (data.usedMemories is list && data.usedMemories.size() <= 10))
+        && data.stages is list
+        && data.stages.size() >= 1
+        && data.stages.size() <= 8
+        && data.stages[0] is map
+        && (!('blackboard' in data) || data.blackboard is map)
+        && (!('handoffs' in data) || (data.handoffs is list && data.handoffs.size() <= 30))
+        && (!('executionTrace' in data) || (data.executionTrace is list && data.executionTrace.size() <= 100))
+        && (!('retryCount' in data) || (data.retryCount is int && data.retryCount >= 0 && data.retryCount <= 5))
+        && (!('maxRetries' in data) || (data.maxRetries is int && data.maxRetries >= 0 && data.maxRetries <= 3))
+        && (!('executionDurationMs' in data) || (data.executionDurationMs is int && data.executionDurationMs >= 0))
+        && (!('cancelledAt' in data) || (data.cancelledAt is string && data.cancelledAt.size() <= 64))
+        && (!('retriedFromTaskId' in data) || (data.retriedFromTaskId is string && data.retriedFromTaskId.size() <= 128))
+        && data.providerAttribution is string
+        && data.providerAttribution.size() <= 120
+        && data.modelUsed is string
+        && data.modelUsed.size() <= 80
+        && (!('researchOutput' in data) || data.researchOutput is map)
+        && (!('analysisOutput' in data) || data.analysisOutput is map)
+        && (!('evaluationOutput' in data) || data.evaluationOutput is map)
+        && (!('finalSynthesis' in data) || data.finalSynthesis is map)
+        && (!('irysReceipt' in data) || data.irysReceipt is map)
+        && (!('errorMessage' in data) || (data.errorMessage is string && data.errorMessage.size() <= 1000))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAgentDefinition(data) {
+      return data.keys().hasAll([
+          'id',
+          'ownerId',
+          'name',
+          'role',
+          'description',
+          'modelProvider',
+          'modelId',
+          'status',
+          'capabilities',
+          'tasksCompleted',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'ownerId',
+          'name',
+          'role',
+          'description',
+          'modelProvider',
+          'modelId',
+          'status',
+          'capabilities',
+          'tasksCompleted',
+          'lastExecutedAt',
+          'currentTaskId',
+          'currentStep',
+          'lastDurationMs',
+          'failureCount',
+          'retryCount',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.id)
+        && data.ownerId is string
+        && data.ownerId == request.auth.uid
+        && data.ownerId.size() <= 128
+        && data.name is string
+        && data.name.size() <= 100
+        && data.role in ['orchestrator', 'research', 'analysis', 'evaluation']
+        && data.description is string
+        && data.description.size() <= 600
+        && data.modelProvider in ['gemini', 'orchestrator-core']
+        && data.modelId is string
+        && data.modelId.size() <= 80
+        && data.status in ['ready', 'active', 'error']
+        && data.capabilities is list
+        && data.capabilities.size() <= 10
+        && (data.capabilities.size() == 0 || data.capabilities[0] is string)
+        && data.tasksCompleted is int
+        && data.tasksCompleted >= 0
+        && (!('lastExecutedAt' in data) || (data.lastExecutedAt is string && data.lastExecutedAt.size() <= 64))
+        && (!('currentTaskId' in data) || (data.currentTaskId is string && data.currentTaskId.size() <= 128))
+        && (!('currentStep' in data) || (data.currentStep is string && data.currentStep.size() <= 140))
+        && (!('lastDurationMs' in data) || (data.lastDurationMs is int && data.lastDurationMs >= 0))
+        && (!('failureCount' in data) || (data.failureCount is int && data.failureCount >= 0))
+        && (!('retryCount' in data) || (data.retryCount is int && data.retryCount >= 0))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidIrysLog(data) {
+      return data.keys().hasAll([
+          'id',
+          'ownerId',
+          'operation',
+          'status',
+          'detail',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'ownerId',
+          'operation',
+          'status',
+          'detail',
+          'txId',
+          'gatewayUrl',
+          'network',
+          'taskId',
+          'memoryId',
+          'payloadPreview',
+          'createdAt'
+        ])
+        && isValidId(data.id)
+        && data.ownerId is string
+        && data.ownerId == request.auth.uid
+        && data.ownerId.size() <= 128
+        && data.operation in ['health_check', 'prepare_payload', 'upload', 'retrieve', 'upload_stub']
+        && data.status in ['connected', 'uploaded', 'retrieved', 'demonstration_mode', 'rejected_not_connected', 'failed']
+        && data.detail is string
+        && data.detail.size() <= 1000
+        && (!('txId' in data) || (data.txId is string && data.txId.size() <= 128))
+        && (!('gatewayUrl' in data) || (data.gatewayUrl is string && data.gatewayUrl.size() <= 256))
+        && (!('network' in data) || (data.network is string && data.network.size() <= 64))
+        && (!('taskId' in data) || (data.taskId is string && data.taskId.size() <= 128))
+        && (!('memoryId' in data) || (data.memoryId is string && data.memoryId.size() <= 128))
+        && (!('payloadPreview' in data) || (data.payloadPreview is string && data.payloadPreview.size() <= 8000))
+        && data.createdAt is timestamp;
+    }
+
+    function isValidConversationThread(data) {
+      return data.keys().hasAll([
+          'id',
+          'ownerId',
+          'title',
+          'mode',
+          'linkedTaskIds',
+          'messages',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'ownerId',
+          'title',
+          'mode',
+          'linkedTaskIds',
+          'messages',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.id)
+        && data.ownerId is string
+        && data.ownerId == request.auth.uid
+        && data.ownerId.size() <= 128
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 140
+        && data.mode in ['local', 'cloud']
+        && data.linkedTaskIds is list
+        && data.linkedTaskIds.size() <= 20
+        && (data.linkedTaskIds.size() == 0 || (data.linkedTaskIds[0] is string && data.linkedTaskIds[0].size() <= 128))
+        && data.messages is list
+        && data.messages.size() <= 40
+        && (data.messages.size() == 0 || data.messages[0] is map)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Boot-time Firestore connectivity probe (no PII, read-only single get)
+    match /test/connection {
+      allow get: if isSignedIn();
+      allow list, write: if false;
+    }
+
+    // User workspace root & subcollections
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwnerPath(userId);
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isOwnerPath(userId)
+        && isValidUserWorkspace(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isOwnerPath(userId)
+        && isValidUserWorkspace(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['updatedAt']);
+      allow delete: if false;
+
+      match /memories/{memoryId} {
+        allow get: if isValidId(userId)
+          && isValidId(memoryId)
+          && isOwnerPath(userId)
+          && hasUserWorkspace(userId);
+        allow list: if isValidId(userId)
+          && isOwnerPath(userId)
+          && resource.data.ownerId == request.auth.uid
+          && hasUserWorkspace(userId);
+        allow create: if isValidId(userId)
+          && isValidId(memoryId)
+          && isOwnerPath(userId)
+          && isValidMemoryRecord(incoming())
+          && incoming().id == memoryId
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && hasUserWorkspace(userId);
+        allow update: if isValidId(userId)
+          && isValidId(memoryId)
+          && isOwnerPath(userId)
+          && isValidMemoryRecord(incoming())
+          && incoming().id == existing().id
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            incoming().diff(existing()).affectedKeys().hasOnly(['title', 'content', 'category', 'tags', 'updatedAt'])
+            || incoming().diff(existing()).affectedKeys().hasOnly(['irysTxId', 'updatedAt'])
+          )
+          && hasUserWorkspace(userId);
+        allow delete: if isValidId(userId)
+          && isValidId(memoryId)
+          && isOwnerPath(userId)
+          && hasUserWorkspace(userId);
+      }
+
+      match /tasks/{taskId} {
+        allow get: if isValidId(userId)
+          && isValidId(taskId)
+          && isOwnerPath(userId)
+          && hasUserWorkspace(userId);
+        allow list: if isValidId(userId)
+          && isOwnerPath(userId)
+          && resource.data.ownerId == request.auth.uid
+          && hasUserWorkspace(userId);
+        allow create: if isValidId(userId)
+          && isValidId(taskId)
+          && isOwnerPath(userId)
+          && isValidNexusTask(incoming())
+          && incoming().id == taskId
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && hasUserWorkspace(userId);
+        allow update: if isValidId(userId)
+          && isValidId(taskId)
+          && isOwnerPath(userId)
+          && isValidNexusTask(incoming())
+          && incoming().id == existing().id
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            (
+              existing().status in ['queued', 'running']
+              && incoming().diff(existing()).affectedKeys().hasOnly([
+                'status',
+                'stages',
+                'researchOutput',
+                'analysisOutput',
+                'evaluationOutput',
+                'blackboard',
+                'handoffs',
+                'executionTrace',
+                'retryCount',
+                'executionDurationMs',
+                'cancelledAt',
+                'finalSynthesis',
+                'errorMessage',
+                'updatedAt'
+              ])
+            )
+            || (
+              existing().status in ['completed', 'failed', 'cancelled']
+              && incoming().status == existing().status
+              && incoming().diff(existing()).affectedKeys().hasOnly(['irysReceipt', 'updatedAt'])
+            )
+          )
+          && hasUserWorkspace(userId);
+        allow delete: if false;
+      }
+
+      match /agents/{agentId} {
+        allow get: if isValidId(userId)
+          && isValidId(agentId)
+          && isOwnerPath(userId)
+          && hasUserWorkspace(userId);
+        allow list: if isValidId(userId)
+          && isOwnerPath(userId)
+          && resource.data.ownerId == request.auth.uid
+          && hasUserWorkspace(userId);
+        allow create: if isValidId(userId)
+          && isValidId(agentId)
+          && isOwnerPath(userId)
+          && isValidAgentDefinition(incoming())
+          && incoming().id == agentId
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && hasUserWorkspace(userId);
+        allow update: if isValidId(userId)
+          && isValidId(agentId)
+          && isOwnerPath(userId)
+          && isValidAgentDefinition(incoming())
+          && incoming().id == existing().id
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'status',
+            'tasksCompleted',
+            'lastExecutedAt',
+            'currentTaskId',
+            'currentStep',
+            'lastDurationMs',
+            'failureCount',
+            'retryCount',
+            'updatedAt'
+          ])
+          && hasUserWorkspace(userId);
+        allow delete: if false;
+      }
+
+      match /irysLogs/{logId} {
+        allow get: if isValidId(userId)
+          && isValidId(logId)
+          && isOwnerPath(userId)
+          && hasUserWorkspace(userId);
+        allow list: if isValidId(userId)
+          && isOwnerPath(userId)
+          && resource.data.ownerId == request.auth.uid
+          && hasUserWorkspace(userId);
+        allow create: if isValidId(userId)
+          && isValidId(logId)
+          && isOwnerPath(userId)
+          && isValidIrysLog(incoming())
+          && incoming().id == logId
+          && incoming().createdAt == request.time
+          && hasUserWorkspace(userId);
+        allow update, delete: if false;
+      }
+
+      match /conversations/{conversationId} {
+        allow get: if isValidId(userId)
+          && isValidId(conversationId)
+          && isOwnerPath(userId)
+          && hasUserWorkspace(userId);
+        allow list: if isValidId(userId)
+          && isOwnerPath(userId)
+          && resource.data.ownerId == request.auth.uid
+          && hasUserWorkspace(userId);
+        allow create: if isValidId(userId)
+          && isValidId(conversationId)
+          && isOwnerPath(userId)
+          && isValidConversationThread(incoming())
+          && incoming().id == conversationId
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && hasUserWorkspace(userId);
+        allow update: if isValidId(userId)
+          && isValidId(conversationId)
+          && isOwnerPath(userId)
+          && isValidConversationThread(incoming())
+          && incoming().id == existing().id
+          && incoming().ownerId == existing().ownerId
+          && incoming().mode == existing().mode
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'linkedTaskIds', 'messages', 'updatedAt'])
+          && hasUserWorkspace(userId);
+        allow delete: if isValidId(userId)
+          && isValidId(conversationId)
+          && isOwnerPath(userId)
+          && hasUserWorkspace(userId);
+      }
+    }
+  }
+}

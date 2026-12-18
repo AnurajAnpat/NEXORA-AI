@@ -1,0 +1,459 @@
+{
+  "entities": {
+    "UserWorkspace": {
+      "title": "UserWorkspace",
+      "description": "Root workspace gate document for an authenticated user (contains no PII).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the workspace owner.",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of workspace creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": ["ownerId", "createdAt", "updatedAt"]
+    },
+    "MemoryRecord": {
+      "title": "MemoryRecord",
+      "description": "Persistent user or agent memory record stored in Firestore with provenance.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "taskId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "content": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 4000
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "task_context",
+            "research_finding",
+            "analysis_insight",
+            "evaluation_note"
+          ]
+        },
+        "tags": {
+          "type": "array",
+          "description": "Up to 8 lowercase memory tags."
+        },
+        "sourceType": {
+          "type": "string",
+          "enum": ["user_entry", "gemini_output", "demonstration_seed"]
+        },
+        "provenance": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "persistenceMode": {
+          "type": "string",
+          "enum": ["firestore_persistent"]
+        },
+        "irysTxId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "title",
+        "content",
+        "category",
+        "tags",
+        "sourceType",
+        "persistenceMode",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "NexusTask": {
+      "title": "NexusTask",
+      "description": "Multi-agent orchestration task with shared Blackboard, handoff trace, synthesis, and optional Irys receipt.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 4000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["queued", "running", "completed", "failed", "cancelled"]
+        },
+        "assignedAgentIds": {
+          "type": "array"
+        },
+        "attachedMemoryIds": {
+          "type": "array"
+        },
+        "usedMemories": {
+          "type": "array"
+        },
+        "stages": {
+          "type": "array"
+        },
+        "blackboard": {
+          "type": "object"
+        },
+        "handoffs": {
+          "type": "array"
+        },
+        "executionTrace": {
+          "type": "array"
+        },
+        "retryCount": {
+          "type": "integer"
+        },
+        "maxRetries": {
+          "type": "integer"
+        },
+        "executionDurationMs": {
+          "type": "integer"
+        },
+        "cancelledAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "retriedFromTaskId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "providerAttribution": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "modelUsed": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "researchOutput": {
+          "type": "object"
+        },
+        "analysisOutput": {
+          "type": "object"
+        },
+        "evaluationOutput": {
+          "type": "object"
+        },
+        "finalSynthesis": {
+          "type": "object"
+        },
+        "irysReceipt": {
+          "type": "object"
+        },
+        "errorMessage": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "title",
+        "prompt",
+        "status",
+        "assignedAgentIds",
+        "attachedMemoryIds",
+        "stages",
+        "providerAttribution",
+        "modelUsed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AgentDefinition": {
+      "title": "AgentDefinition",
+      "description": "Registered agent configuration and live execution telemetry.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "role": {
+          "type": "string",
+          "enum": ["orchestrator", "research", "analysis", "evaluation"]
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "modelProvider": {
+          "type": "string",
+          "enum": ["gemini", "orchestrator-core"]
+        },
+        "modelId": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ready", "active", "error"]
+        },
+        "capabilities": {
+          "type": "array"
+        },
+        "tasksCompleted": {
+          "type": "integer"
+        },
+        "lastExecutedAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "currentTaskId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "currentStep": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "lastDurationMs": {
+          "type": "integer"
+        },
+        "failureCount": {
+          "type": "integer"
+        },
+        "retryCount": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "name",
+        "role",
+        "description",
+        "modelProvider",
+        "modelId",
+        "status",
+        "capabilities",
+        "tasksCompleted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "IrysRequestLog": {
+      "title": "IrysRequestLog",
+      "description": "Audit log entry for Irys adapter probes, payload previews, uploads, and retrievals.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "operation": {
+          "type": "string",
+          "enum": [
+            "health_check",
+            "prepare_payload",
+            "upload",
+            "retrieve",
+            "upload_stub"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "connected",
+            "uploaded",
+            "retrieved",
+            "demonstration_mode",
+            "rejected_not_connected",
+            "failed"
+          ]
+        },
+        "detail": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "txId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "gatewayUrl": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "network": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "taskId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "memoryId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "payloadPreview": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerId", "operation", "status", "detail", "createdAt"]
+    },
+    "ConversationThread": {
+      "title": "ConversationThread",
+      "description": "Persistent AI workspace conversation thread linked to tasks and memories.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["local", "cloud"]
+        },
+        "linkedTaskIds": {
+          "type": "array",
+          "description": "Up to 20 linked task IDs."
+        },
+        "messages": {
+          "type": "array",
+          "description": "Up to 40 conversation messages."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "title",
+        "mode",
+        "linkedTaskIds",
+        "messages",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserWorkspace" },
+      "description": "Per-user workspace anchor document."
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/MemoryRecord" },
+      "description": "User-scoped persistent memory records."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/NexusTask" },
+      "description": "User-scoped NEXUS orchestration tasks, Blackboard state, and outputs."
+    },
+    "/users/{userId}/agents/{agentId}": {
+      "schema": { "$ref": "#/entities/AgentDefinition" },
+      "description": "User-scoped agent execution state and live monitoring telemetry."
+    },
+    "/users/{userId}/irysLogs/{logId}": {
+      "schema": { "$ref": "#/entities/IrysRequestLog" },
+      "description": "User-scoped Irys integration audit log."
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/ConversationThread" },
+      "description": "User-scoped persistent workspace conversation threads."
+    }
+  }
+}
