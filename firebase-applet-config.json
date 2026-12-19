@@ -1,10 +1,10 @@
 
 {
-  "projectId": "YOUR_ACTUAL_PROJECT_ID",
-  "appId": "YOUR_ACTUAL_APP_ID",
+  "projectId": "solid-shadow-d3x0l",
+  "appId": "1:110932179795:web:5fbdcf8e5140b32ba43fa6",
   "apiKey": "YOUR_ACTUAL_WEB_API_KEY",
-  "authDomain": "YOUR_ACTUAL_PROJECT_ID.firebaseapp.com",
-  "firestoreDatabaseId": "(default)",
+  "authDomain": "solid-shadow-d3x0l.firebaseapp.com",
+  "firestoreDatabaseId": "ai-studio-myranexus-21f44905-b212-431a-8ac1-5db8b075be54",
   "storageBucket": "YOUR_ACTUAL_STORAGE_BUCKET",
   "messagingSenderId": "YOUR_ACTUAL_SENDER_ID",
   "measurementId": "",
