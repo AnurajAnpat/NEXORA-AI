@@ -131,8 +131,8 @@ export function createApiRouter(): express.Router {
     const irysStatus = getIrysService().getStatus();
 
     const payload: SystemStatusResponse = {
-      appName: 'MYRA NEXUS × IRYS',
-      phase: 'Phase 7–8 — MYRA Identity, Personal AI System & Cross-Platform Readiness',
+      appName: 'NEXORA AI',
+      phase: 'Phase 7–8 — NEXORA AI Identity, Personal AI System & Cross-Platform Readiness',
       environment: runtime.nodeEnv,
       storage: firebaseCfg
         ? {
@@ -836,7 +836,7 @@ export function createApiRouter(): express.Router {
       const title =
         typeof body?.title === 'string' && body.title.trim()
           ? body.title.trim().slice(0, 140)
-          : 'MYRA Assistant Session';
+          : 'NEXORA AI Assistant Session';
       const mode: OperatingMode =
         body?.mode === 'local' ? 'local' : 'cloud';
       const linkedTaskIds = Array.isArray(body?.linkedTaskIds)

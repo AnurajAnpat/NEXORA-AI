@@ -30,7 +30,7 @@ export function interpretAssistantCommand(
       command: 'help',
       safeToExecute: true,
       requiresConfirmation: false,
-      description: 'Show supported MYRA assistant commands.',
+      description: 'Show supported NEXORA AI assistant commands.',
     };
   }
 
@@ -42,7 +42,7 @@ export function interpretAssistantCommand(
         safeToExecute: false,
         requiresConfirmation: false,
         description:
-          'Rejected: Arbitrary shell execution or code evaluation is strictly prohibited by MYRA safety policy.',
+          'Rejected: Arbitrary shell execution or code evaluation is strictly prohibited by NEXORA AI safety policy.',
       };
     }
   }
@@ -113,7 +113,7 @@ export function interpretAssistantCommand(
       ...(targetMode === 'cloud'
         ? {
             confirmationPrompt:
-              'Switch MYRA operating mode to Cloud Mode? Local-only cached items remain isolated until you explicitly sync them.',
+              'Switch NEXORA AI operating mode to Cloud Mode? Local-only cached items remain isolated until you explicitly sync them.',
           }
         : {}),
       description: `Switch operating mode to ${targetMode.toUpperCase()} MODE.`,
@@ -233,6 +233,6 @@ export function interpretAssistantCommand(
     safeToExecute: false,
     requiresConfirmation: false,
     description:
-      'Command not recognized. Type "help" to view safe MYRA assistant commands.',
+      'Command not recognized. Type "help" to view safe NEXORA AI assistant commands.',
   };
 }

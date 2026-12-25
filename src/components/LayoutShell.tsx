@@ -151,7 +151,7 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
         <div className="px-2">
           <div className="flex items-center justify-between gap-2">
             <span className="font-display text-base font-bold tracking-tight text-zinc-100 whitespace-nowrap">
-              MYRA NEXUS <span className="text-red-500">×</span> IRYS
+              NEXORA AI
             </span>
           </div>
           <p className="mt-1 text-xs text-zinc-500">
@@ -376,7 +376,7 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
             </button>
             <div className="flex items-center gap-2 text-sm min-w-0">
               <span className="hidden sm:inline text-zinc-500 whitespace-nowrap">
-                MYRA NEXUS
+                NEXORA AI
               </span>
               <span className="hidden sm:inline text-zinc-700" aria-hidden="true">
                 /

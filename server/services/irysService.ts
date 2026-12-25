@@ -507,7 +507,7 @@ export class IrysLiveAdapter implements IIrysIntegrationService {
     try {
       const uploaded = await this.executeUpload(envelope, [
         { name: 'Content-Type', value: 'application/json' },
-        { name: 'App-Name', value: 'MYRA-NEXUS-IRYS' },
+        { name: 'App-Name', value: 'NEXORA-AI' },
         { name: 'Artifact-Type', value: 'nexus-task' },
         { name: 'Task-Id', value: task.id },
       ]);
@@ -558,7 +558,7 @@ export class IrysLiveAdapter implements IIrysIntegrationService {
     try {
       const uploaded = await this.executeUpload(envelope, [
         { name: 'Content-Type', value: 'application/json' },
-        { name: 'App-Name', value: 'MYRA-NEXUS-IRYS' },
+        { name: 'App-Name', value: 'NEXORA-AI' },
         { name: 'Artifact-Type', value: 'memory-record' },
         { name: 'Memory-Id', value: memory.id },
       ]);

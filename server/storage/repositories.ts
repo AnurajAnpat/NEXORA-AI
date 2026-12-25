@@ -617,7 +617,7 @@ class FirestoreConversationRepository implements IConversationRepository {
     const payload = {
       id,
       ownerId: this.user.uid,
-      title: input.title.trim().slice(0, 140) || 'MYRA Workspace Thread',
+      title: input.title.trim().slice(0, 140) || 'NEXORA AI Workspace Thread',
       mode: input.mode,
       linkedTaskIds,
       messages,
@@ -930,7 +930,7 @@ export class InMemoryConversationRepository
     const now = new Date().toISOString();
     const thread: ConversationThread = {
       id: `conv_${crypto.randomUUID().slice(0, 8)}`,
-      title: input.title.trim().slice(0, 140) || 'MYRA Workspace Thread',
+      title: input.title.trim().slice(0, 140) || 'NEXORA AI Workspace Thread',
       mode: input.mode,
       linkedTaskIds: Array.from(new Set(input.linkedTaskIds ?? [])).slice(0, 20),
       messages: (input.initialMessages ?? []).slice(-40),

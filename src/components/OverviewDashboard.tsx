@@ -73,7 +73,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
       <section className="nexus-panel rounded-xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
         <div className="space-y-2 max-w-2xl">
           <p className="text-xs font-medium text-red-400">
-            MYRA NEXUS × IRYS · System Intelligence &amp; Operations
+            NEXORA AI · System Intelligence &amp; Operations
           </p>
           <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-white">
             Persistent Intelligence. Coordinated Reasoning. Measurable Impact.
@@ -369,7 +369,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
                 No orchestrations stored yet for this session.
               </p>
               <p className="text-xs text-zinc-500 max-w-md mx-auto">
-                Open the AI Workspace to converse with MYRA, run safe assistant
+                Open the AI Workspace to converse with NEXORA AI, run safe assistant
                 commands, or dispatch a research request across the multi-agent
                 pipeline.
               </p>

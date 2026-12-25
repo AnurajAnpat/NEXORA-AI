@@ -370,7 +370,7 @@ Visual captures of the running interface can be placed under `docs/screenshots/`
 - [x] **Phase 2–3**: Server-side Gemini 4 Hydrogen, Firestore persistence, `firestore.rules`, and `@irys/upload` adapter architecture
 - [x] **Phase 4–6**: Shared versioned Blackboard, parallel research subtasks, bounded evaluation revision loop, per-owner SSE, stem/bigram memory relevance, and JSON/Markdown exports
 - [x] **Phase 7–8**: Persistent conversation threads, Push-to-Talk voice, safe command interpreter, Local vs. Cloud Mode isolation, real OS/browser hardware telemetry, biometric readiness interface, Docker & Tauri v2 packaging
-- [ ] **Upcoming**: Live funded IRYS devnet/mainnet integration verification with user-supplied credentials, native OS biometric provider binding (WebAuthn / Windows Hello / Touch ID) inside desktop shell, and full codebase rebranding cleanup from legacy identifiers (`MYRA NEXUS`) to `NEXORA AI` (pending explicit approval)
+- [ ] **Upcoming**: Live funded IRYS devnet/mainnet integration verification with user-supplied credentials and native OS biometric provider binding (WebAuthn / Windows Hello / Touch ID) inside desktop shell
 
 ---
 

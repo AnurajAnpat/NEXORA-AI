@@ -78,7 +78,7 @@ async function bootstrapServer() {
 
   const server = app.listen(config.port, '0.0.0.0', () => {
     console.log(
-      `MYRA NEXUS × IRYS server listening on http://0.0.0.0:${config.port} (${config.nodeEnv})`,
+      `NEXORA AI server listening on http://0.0.0.0:${config.port} (${config.nodeEnv})`,
     );
   });
 
@@ -106,6 +106,6 @@ async function bootstrapServer() {
 }
 
 bootstrapServer().catch((err) => {
-  console.error('Failed to start MYRA NEXUS × IRYS server:', err);
+  console.error('Failed to start NEXORA AI server:', err);
   process.exit(1);
 });

@@ -15,7 +15,7 @@ function triggerDownload(filename: string, content: string, mimeType: string) {
 export function exportTaskAsJson(task: NexusTask): void {
   const sanitized = {
     exportedAt: new Date().toISOString(),
-    platform: 'MYRA NEXUS × IRYS',
+    platform: 'NEXORA AI',
     task,
   };
   triggerDownload(

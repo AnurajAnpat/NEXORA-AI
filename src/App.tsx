@@ -244,7 +244,7 @@ export default function App() {
         setGlobalError(
           err instanceof Error
             ? err.message
-            : 'Unable to reach MYRA NEXUS backend services.',
+            : 'Unable to reach NEXORA AI backend services.',
         );
       }
     } finally {
@@ -333,7 +333,7 @@ export default function App() {
 
       if (desktopPrefs.nativeNotifications) {
         void sendDesktopOrWebNotification(
-          `MYRA NEXUS · ${updatedTask.title}`,
+          `NEXORA AI · ${updatedTask.title}`,
           summary,
         );
       }
@@ -525,7 +525,7 @@ export default function App() {
       const now = new Date().toISOString();
       const thread: ConversationThread = {
         id: createLocalId('conv'),
-        title: title.trim() || 'Local MYRA Session',
+        title: title.trim() || 'Local NEXORA AI Session',
         mode: 'local',
         linkedTaskIds: [],
         messages: [],
@@ -830,7 +830,7 @@ export default function App() {
         <div className="nexus-panel rounded-xl p-8 max-w-md w-full space-y-6">
           <div className="space-y-2">
             <p className="text-xs font-medium text-red-400">
-              MYRA NEXUS × IRYS
+              NEXORA AI
             </p>
             <h1 className="font-display text-2xl font-semibold text-white">
               Persistent Intelligence Workspace

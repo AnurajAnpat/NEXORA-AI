@@ -344,7 +344,7 @@ class GeminiService {
     const retrievedAt = new Date().toISOString();
     const result = await this.executeStructuredInteraction<ResearchOutput>({
       systemInstruction:
-        'You are the MYRA NEXUS Research Agent powered by Google Gemini. ' +
+        'You are the NEXORA AI Research Agent powered by Google Gemini. ' +
         'Organize structured research findings for the assigned research query. ' +
         'CRITICAL EPISTEMIC RULE: You do NOT have live web search or live external index access in this runtime. ' +
         'Never fabricate URLs, fake citations, or fake metrics. Explicitly separate well-established facts ("verified") ' +
@@ -452,7 +452,7 @@ class GeminiService {
 
     return this.executeStructuredInteraction<AnalysisOutput>({
       systemInstruction:
-        'You are the MYRA NEXUS Analysis Agent powered by Google Gemini. ' +
+        'You are the NEXORA AI Analysis Agent powered by Google Gemini. ' +
         'Perform multi-source analysis over the Blackboard research findings: compare trade-offs, surface patterns & trends, ' +
         'identify opportunities and concrete risks (high/medium/low with mitigations), check logical consistency, and document ' +
         'evidence-backed conclusions and limitations. If quantitative calculations or estimates are included, preserve inputs, method, and output; ' +
@@ -526,7 +526,7 @@ class GeminiService {
 
     const result = await this.executeStructuredInteraction<EvaluationOutput>({
       systemInstruction:
-        'You are the MYRA NEXUS Evaluation Agent powered by Google Gemini. ' +
+        'You are the NEXORA AI Evaluation Agent powered by Google Gemini. ' +
         'Critically audit Research and Analysis outputs for completeness, evidence quality, source reliability, logical consistency, ' +
         'unsupported claims, contradictions, and missing information. ' +
         (options?.canRequestRevision

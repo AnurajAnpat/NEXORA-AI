@@ -1,8 +1,8 @@
-# MYRA NEXUS × IRYS — Hackathon Demo Script (2m 45s)
+# NEXORA AI — Hackathon Demo Script (2m 45s)
 
 ## 30-Second Elevator Pitch
 
-> "AI research agents usually forget context between sessions, blur unverified guesses with facts, and fail silently without audit trails. **MYRA NEXUS × IRYS** fixes that. It coordinates four specialized Gemini 4 Hydrogen agents over a shared, versioned Blackboard with parallel research subtasks, bounded self-critique retries, per-user Firebase Firestore memory, real-time SSE streaming, and an isolated `@irys/upload` adapter for verifiable datachain anchoring."
+> "AI research agents usually forget context between sessions, blur unverified guesses with facts, and fail silently without audit trails. **NEXORA AI** fixes that. It coordinates four specialized Gemini 4 Hydrogen agents over a shared, versioned Blackboard with parallel research subtasks, bounded self-critique retries, per-user Firebase Firestore memory, real-time SSE streaming, and an isolated `@irys/upload` adapter for verifiable datachain anchoring."
 
 ---
 

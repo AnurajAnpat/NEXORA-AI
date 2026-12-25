@@ -14,7 +14,7 @@ export function getDefaultDesktopPreferences(): DesktopPreferences {
     launchOnStartup: false,
     nativeNotifications: false,
     compactTrayMode: false,
-    windowTitle: 'MYRA NEXUS × IRYS',
+    windowTitle: 'NEXORA AI',
   };
 }
 

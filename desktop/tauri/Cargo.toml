@@ -1,8 +1,8 @@
 [package]
 name = "myra-nexus-desktop"
 version = "0.8.0"
-description = "MYRA NEXUS x IRYS Desktop Shell (Tauri v2 wrapper around web UI and local/cloud backend)"
-authors = ["MYRA NEXUS Engineering"]
+description = "NEXORA AI Desktop Shell (Tauri v2 wrapper around web UI and local/cloud backend)"
+authors = ["NEXORA AI Engineering"]
 edition = "2021"
 
 [build-dependencies]

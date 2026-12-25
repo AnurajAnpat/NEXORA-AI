@@ -74,7 +74,7 @@ test('Task repository saves tasks and attaches Irys receipts cleanly', async () 
   const task: NexusTask = {
     id: 'task_test0001',
     title: 'Analyze distributed data anchoring',
-    prompt: 'Analyze distributed data anchoring options for MYRA NEXUS.',
+    prompt: 'Analyze distributed data anchoring options for NEXORA AI.',
     status: 'completed',
     createdAt: now,
     updatedAt: now,

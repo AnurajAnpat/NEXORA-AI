@@ -224,7 +224,7 @@ export const SettingsIntegrationsView: React.FC<
 
   const handleTestNotification = async () => {
     const ok = await sendDesktopOrWebNotification(
-      'MYRA NEXUS × IRYS',
+      'NEXORA AI',
       'Notification bridge verified for task completion alerts.',
     );
     setNotificationResult(

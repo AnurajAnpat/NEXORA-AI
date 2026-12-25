@@ -1,4 +1,4 @@
-# MYRA NEXUS × IRYS — System Architecture
+# NEXORA AI — System Architecture
 
 ## 1. High-Level Topology
 

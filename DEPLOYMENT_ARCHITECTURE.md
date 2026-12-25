@@ -1,6 +1,6 @@
-# MYRA NEXUS × IRYS — Deployment Architecture
+# NEXORA AI — Deployment Architecture
 
-This guide documents the production cloud deployment architecture, free-tier infrastructure tradeoffs, data flows, secret isolation, and operational runbooks for **MYRA NEXUS × IRYS**.
+This guide documents the production cloud deployment architecture, free-tier infrastructure tradeoffs, data flows, secret isolation, and operational runbooks for **NEXORA AI**.
 
 ---
 
@@ -54,11 +54,11 @@ A multi-stage production **`Dockerfile`** (Node 22 Alpine, non-root `node` user,
 - **Deploy Example**:
   ```bash
   # Provide your public firebase-applet-config.json when building the image
-  docker build -t myra-nexus-irys .
+  docker build -t nexora-ai .
 
   # Deploy with secrets supplied strictly via runtime env / Secret Manager
-  gcloud run deploy myra-nexus-irys \
-    --image gcr.io/YOUR_PROJECT/myra-nexus-irys \
+  gcloud run deploy nexora-ai \
+    --image gcr.io/YOUR_PROJECT/nexora-ai \
     --platform managed \
     --region us-central1 \
     --port 8080 \
@@ -69,7 +69,7 @@ A multi-stage production **`Dockerfile`** (Node 22 Alpine, non-root `node` user,
 
 ### Option B: Render / Railway / Fly.io (Web Service Container)
 - **Free Tier Tradeoffs**: Render free web instances spin down after 15 minutes of inactivity (~30–50s wake latency) and do not provide persistent local disk.
-- **Why MYRA Fits Free Tier**: All durable user state (tasks, memories, conversation threads, Irys logs) lives in **Firebase Firestore**, so stateless container sleep/wake never erases saved user intelligence.
+- **Why NEXORA AI Fits Free Tier**: All durable user state (tasks, memories, conversation threads, Irys logs) lives in **Firebase Firestore**, so stateless container sleep/wake never erases saved user intelligence.
 - **Configuration**:
   - Build command (if deploying directly from Node without Docker): `npm ci && npm run build`
   - Start command: `npm start`

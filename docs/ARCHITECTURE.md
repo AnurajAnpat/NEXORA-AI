@@ -2,7 +2,7 @@
 
 NEXORA AI is organized as a modular client-server TypeScript system combining a React 19 multi-module workspace, an Express 4 orchestration backend, server-side **Google Gemini (`gemini-4-hydrogen`)** reasoning, per-user **Firebase Firestore** persistence, optional **Irys** datachain anchoring, and cross-platform packaging (Docker + Tauri v2).
 
-> **Codebase Naming Note**: Internal identifiers and UI copy in existing source files retain earlier project labels (`MYRA NEXUS × IRYS`, `nexus_tasks`) so existing interfaces, persisted Firestore schemas, and tests remain 100% preserved without modifying application logic.
+> **Compatibility Note**: Legacy storage keys and persisted Firestore schemas remain unchanged to preserve existing user data and integrations.
 
 ---
 

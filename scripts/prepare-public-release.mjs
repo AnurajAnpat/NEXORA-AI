@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT_DIR = process.cwd();
-const RELEASE_DIR = path.join(ROOT_DIR, 'release', 'myra-nexus-irys-public');
+const RELEASE_DIR = path.join(ROOT_DIR, 'release', 'nexora-ai-public');
 
 const EXCLUDED_TOP_LEVEL = new Set([
   'node_modules',

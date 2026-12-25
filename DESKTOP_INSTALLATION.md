@@ -1,6 +1,6 @@
-# MYRA NEXUS × IRYS — Desktop Installation & Device Guide
+# NEXORA AI — Desktop Installation & Device Guide
 
-MYRA NEXUS × IRYS includes a lightweight **Tauri v2** desktop shell (`desktop/tauri/`) that wraps the existing React SPA and connects to the shared Node.js/Express backend without duplicating AI orchestration or database logic.
+NEXORA AI includes a lightweight **Tauri v2** desktop shell (`desktop/tauri/`) that wraps the existing React SPA and connects to the shared Node.js/Express backend without duplicating AI orchestration or database logic.
 
 > **Toolchain Notice**: `rustc` and `cargo` are not installed inside the AI Studio cloud sandbox, so native desktop binaries (`cargo tauri build`) were **not** compiled in this environment. Follow the workstation instructions below on Linux, Windows, or macOS to build or run the native desktop package.
 

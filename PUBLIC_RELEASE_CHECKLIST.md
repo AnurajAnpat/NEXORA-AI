@@ -1,6 +1,6 @@
-# Public Release Checklist — MYRA NEXUS × IRYS
+# NEXORA AI — Public Release Checklist
 
-Run `node scripts/prepare-public-release.mjs` to assemble a clean, sanitized release bundle under `/release/myra-nexus-irys-public/` without altering any existing private repositories or pushing/deploying automatically.
+Run `node scripts/prepare-public-release.mjs` to assemble a clean, sanitized release bundle under `/release/nexora-ai-public/` without altering any existing private repositories or pushing/deploying automatically.
 
 ---
 

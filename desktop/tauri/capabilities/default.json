@@ -1,7 +1,7 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Least-privilege capability set for MYRA NEXUS x IRYS desktop window",
+  "description": "Least-privilege capability set for NEXORA AI desktop window",
   "windows": ["main"],
   "permissions": [
     "core:default",

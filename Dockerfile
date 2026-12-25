@@ -1,4 +1,4 @@
-# Multi-stage production Dockerfile for MYRA NEXUS x IRYS
+# Multi-stage production Dockerfile for NEXORA AI
 # Note: Never bake .env or private keys into image layers. Inject GEMINI_API_KEY and
 # optional IRYS_PRIVATE_KEY strictly at runtime via Cloud Run / Render / container env vars.
 

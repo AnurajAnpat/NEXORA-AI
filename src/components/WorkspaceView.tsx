@@ -548,7 +548,7 @@ export const WorkspaceView: React.FC<WorkspaceViewProps> = ({
           <div className="flex items-center gap-2">
             <Command className="h-4 w-4 text-red-500" />
             <h2 className="font-display text-sm font-semibold text-white">
-              MYRA Assistant Command &amp; Voice Bar
+              NEXORA AI Assistant Command &amp; Voice Bar
             </h2>
             <span className="text-xs text-zinc-500 font-mono">
               Mode: {operatingMode.toUpperCase()}
@@ -687,7 +687,7 @@ export const WorkspaceView: React.FC<WorkspaceViewProps> = ({
               </div>
               <button
                 type="button"
-                onClick={() => void onCreateConversation('New MYRA Session')}
+                onClick={() => void onCreateConversation('New NEXORA AI Session')}
                 className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-zinc-200 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 rounded-lg transition-colors whitespace-nowrap"
               >
                 <MessageSquarePlus className="h-3.5 w-3.5" />

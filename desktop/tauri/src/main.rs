@@ -22,5 +22,5 @@ fn main() {
     tauri::Builder::default()
         .invoke_handler(tauri::generate_handler![get_desktop_runtime_info])
         .run(tauri::generate_context!())
-        .expect("error while running MYRA NEXUS x IRYS desktop shell");
+        .expect("error while running NEXORA AI desktop shell");
 }
