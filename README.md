@@ -1,4 +1,4 @@
-##NEXORA AI
+# NEXORA AI — Multi-Agent Intelligence Platform
 
 Multi-Agent Intelligence. Persistent Context. Connected AI.
 
@@ -70,7 +70,7 @@ Google AI Studio, Gemini, and Google are trademarks of Google LLC. NEXORA AI is 
 
 ## 1. Project Title and Tagline
 
-- **Project Name**: NEXORA AI
+- **Project Name**: NEXORA AI — Multi-Agent Intelligence Platform
 - **Repository Name**: `NEXORA-AI`
 - **Tagline**: *Multi-Agent Intelligence. Persistent Context. Connected AI.*
 

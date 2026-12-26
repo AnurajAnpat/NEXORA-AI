@@ -139,7 +139,7 @@ export default function App() {
 
   useEffect(() => {
     if (desktopPrefs.windowTitle.trim()) {
-      document.title = `${desktopPrefs.windowTitle.trim()} — Persistent Intelligence`;
+      document.title = `${desktopPrefs.windowTitle.trim()} — Multi-Agent Intelligence Platform`;
     }
   }, [desktopPrefs.windowTitle]);
 
@@ -833,7 +833,7 @@ export default function App() {
               NEXORA AI
             </p>
             <h1 className="font-display text-2xl font-semibold text-white">
-              Persistent Intelligence Workspace
+              Multi-Agent Intelligence Platform
             </h1>
             <p className="text-sm text-zinc-400 leading-relaxed">
               Sign in with your verified Google account to access your private

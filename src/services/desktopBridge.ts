@@ -39,7 +39,7 @@ export function saveDesktopPreferences(
     try {
       window.localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
       if (prefs.windowTitle.trim()) {
-        document.title = `${prefs.windowTitle.trim()} — Persistent Intelligence`;
+        document.title = `${prefs.windowTitle.trim()} — Multi-Agent Intelligence Platform`;
       }
     } catch {
       // Ignore storage errors

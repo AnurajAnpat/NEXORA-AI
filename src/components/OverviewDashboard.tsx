@@ -76,7 +76,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
             NEXORA AI · System Intelligence &amp; Operations
           </p>
           <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-white">
-            Persistent Intelligence. Coordinated Reasoning. Measurable Impact.
+            NEXORA AI — Multi-Agent Intelligence Platform
           </h2>
           <p className="text-sm text-zinc-400 leading-relaxed">
             Real-time operational cockpit across multi-agent Gemini 4 Hydrogen

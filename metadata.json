@@ -1,6 +1,6 @@
 {
   "name": "NEXORA AI",
-  "description": "Enterprise multi-agent AI research, analysis, evaluation, and memory platform with server-side Gemini orchestration and modular Irys integration readiness.",
+  "description": "NEXORA AI is a multi-agent intelligence platform for coordinated research, analysis, evaluation, and persistent memory, powered by server-side Gemini.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

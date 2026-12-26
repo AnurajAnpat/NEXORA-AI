@@ -155,7 +155,7 @@ export const LayoutShell: React.FC<LayoutShellProps> = ({
             </span>
           </div>
           <p className="mt-1 text-xs text-zinc-500">
-            Persistent Intelligence Platform
+            Multi-Agent Intelligence Platform
           </p>
         </div>
 
